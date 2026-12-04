@@ -1,0 +1,296 @@
+:root {
+  --paper: #f7f4ee;
+  --surface: #ede8de;
+  --ink: #222420;
+  --muted: #54554d;
+  --line: #ccc4b8;
+  --accent: #8b3028;
+  --accent-text: #fffaf4;
+  --contrast: #252820;
+  --contrast-text: #f7f4ee;
+  --contrast-line: #727568;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+h1,
+h2 {
+  font-family: "Batang", "AppleMyungjo", serif;
+  font-weight: 700;
+  letter-spacing: -0.065em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.7vw, 3rem);
+  line-height: 1.24;
+}
+
+.shell {
+  width: min(100% - 3rem, 72rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.75rem;
+  background: var(--paper);
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header,
+.site-footer {
+  border-color: var(--line);
+  border-style: solid;
+  border-width: 0 0 1px;
+}
+
+.site-footer {
+  border-width: 1px 0 0;
+}
+
+.header-inner,
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.75rem;
+  min-height: 4.5rem;
+  padding-block: 0.75rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--accent);
+  border-radius: 50% 42% 48% 42%;
+  transform: rotate(-22deg);
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.main-nav a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.main-nav a:hover,
+.brand:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.91fr) minmax(0, 1.09fr);
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+
+.section-label {
+  margin-bottom: 1.25rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: clamp(2.35rem, 4.65vw, 4.5rem);
+  line-height: 1.12;
+}
+
+.hero h1 + p {
+  max-width: 30rem;
+  margin-block: 1.5rem 1.75rem;
+  color: var(--muted);
+}
+
+.hero-image,
+.study img {
+  width: 100%;
+  background: var(--surface);
+}
+
+.button-link {
+  display: inline-block;
+  padding: 0.75rem 1.15rem;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.section-space {
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.section-heading {
+  margin-bottom: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.section-heading p,
+.footer-inner p {
+  color: var(--muted);
+}
+
+.section-heading p {
+  margin-top: 0.7rem;
+}
+
+.process {
+  background: var(--surface);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  padding: 0;
+  list-style-position: inside;
+}
+
+.steps li {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.steps li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.steps h3 {
+  display: inline;
+  font-size: 1.125rem;
+}
+
+.steps p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+.study {
+  max-width: 58rem;
+}
+
+.study-caption {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.study-caption p {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+
+.consultation {
+  background: var(--contrast);
+  color: var(--contrast-text);
+}
+
+.consultation-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.consultation-inner p {
+  margin-top: 0.75rem;
+}
+
+.consultation-list {
+  padding-left: 1.4rem;
+}
+
+.consultation-list li {
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--contrast-line);
+}
+
+@media (max-width: 48rem) {
+  .shell {
+    width: calc(100% - 2rem);
+  }
+
+  .hero,
+  .steps,
+  .consultation-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .steps {
+    gap: 1.25rem;
+  }
+}
