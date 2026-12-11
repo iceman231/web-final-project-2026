@@ -3,95 +3,139 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="여백선 스튜디오는 한 사람의 이야기에서 출발해 커스텀 타투 도안을 만드는 가상의 스튜디오입니다.">
-  <title>여백선 스튜디오 | 커스텀 타투</title>
+  <meta name="description" content="책틀 제본소에서 동아리 기록집, 여행 사진집, 졸업 문집의 표지를 만들어 보고 제작 상담 내용을 정리하세요.">
+  <title>책틀 제본소 | 한 권에 담는 우리의 이야기</title>
   <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+  <script src="cover.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
 
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true"></span>
-        여백선 스튜디오
+      <a class="wordmark" href="index.html">
+        <span class="wordmark-icon" aria-hidden="true"></span>
+        책틀 제본소
       </a>
-      <nav aria-label="주 메뉴">
-        <ul class="main-nav">
-          <li><a href="#process">도안 제작</a></li>
-          <li><a href="#studies">스케치</a></li>
-          <li><a href="#consultation">상담 안내</a></li>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" hidden>다크모드</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" hidden>
+          <span class="hamburger" aria-hidden="true"></span>
+          <span class="visually-hidden">메뉴</span>
+        </button>
+      </div>
+      <nav class="primary-nav" id="primary-nav" aria-label="주 메뉴">
+        <ul>
+          <li><a href="#book-types">만들 수 있는 책</a></li>
+          <li><a href="#cover">표지 만들기</a></li>
+          <li><a href="contact.html">제작 상담</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="main-content">
-    <section class="hero shell" aria-labelledby="hero-title">
+    <section class="shell hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="section-label">커스텀 타투 스튜디오</p>
-        <h1 id="hero-title">당신의 이야기에<br>선을 더합니다</h1>
-        <p>기억하고 싶은 장면이나 마음에 남은 소재에서 시작합니다. 이야기를 들은 뒤 선의 굵기와 여백을 함께 정해 한 사람을 위한 도안을 그립니다.</p>
-        <a class="button-link" href="#consultation">상담 준비하기</a>
+        <p class="section-kicker">소량 제본 작업실</p>
+        <h1 id="hero-title">한 권에 담는<br>우리의 이야기</h1>
+        <p>흩어진 사진과 글을 손에 잡히는 한 권으로. 책틀 제본소에서 간직하고 싶은 장면에 어울리는 책을 만들어 보세요.</p>
+        <a class="button" href="#cover">내 책 표지 만들기</a>
       </div>
-      <img class="hero-image" src="images/branch-study.webp" width="1536" height="1024"
-        alt="아이보리 종이 위에 검은 잉크로 그린 잎이 달린 가지">
+      <img class="hero-image" src="images/binding-studio.webp" width="1536" height="1024"
+        alt="아이보리 작업대에 놓인 짙은 파랑 천 표지의 책과 주황빛 제본실">
     </section>
 
-    <section class="process section-space" id="process" aria-labelledby="process-title">
+    <section class="shell book-types section-space" id="book-types" aria-labelledby="book-types-title">
+      <div class="section-heading">
+        <h2 id="book-types-title">어떤 이야기를 묶을까요?</h2>
+      </div>
+      <ul class="book-list">
+        <li>
+          <span class="mini-book mini-book--record" aria-hidden="true"></span>
+          <div>
+            <h3>동아리 기록집</h3>
+            <p>한 학기 동안 만든 작업, 행사 사진, 팀원들의 짧은 글을 한 권으로 묶어요.</p>
+          </div>
+        </li>
+        <li>
+          <span class="mini-book mini-book--photo" aria-hidden="true"></span>
+          <div>
+            <h3>제주 여행 사진집</h3>
+            <p>다시 꺼내 보고 싶은 사진을 고르고, 그날의 장소와 한 줄 메모를 곁들여요.</p>
+          </div>
+        </li>
+        <li>
+          <span class="mini-book mini-book--essay" aria-hidden="true"></span>
+          <div>
+            <h3>졸업 문집</h3>
+            <p>함께 보낸 시간을 떠올리며 각자의 글을 모아, 한 사람당 한 편씩 담아 보세요.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="cover-section section-space" id="cover" aria-labelledby="cover-heading">
       <div class="shell">
         <div class="section-heading">
-          <h2 id="process-title">도안이 만들어지는 과정</h2>
-          <p>하나의 아이디어를 어떻게 선으로 옮기는지 살펴보세요.</p>
+          <h2 id="cover-heading">내 책 표지 만들기</h2>
+          <p>책 종류에 따라 제목과 그림의 배치가 달라져요. 색과 제목을 더해 내 책의 첫인상을 정해 보세요.</p>
         </div>
-        <ol class="steps">
-          <li>
-            <h3>아이디어 공유</h3>
-            <p>기억하고 싶은 장면, 좋아하는 소재, 마음에 든 참고 이미지를 이야기합니다.</p>
-          </li>
-          <li>
-            <h3>방향 정하기</h3>
-            <p>생각하는 위치에 맞춰 크기와 구도를 살펴보고, 어떤 선이 어울릴지 함께 고릅니다.</p>
-          </li>
-          <li>
-            <h3>초안 검토</h3>
-            <p>초안에서 마음에 드는 부분과 바꾸고 싶은 부분을 이야기하며 도안을 다듬습니다.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
 
-    <section class="studies shell section-space" id="studies" aria-labelledby="studies-title">
-      <div class="section-heading">
-        <h2 id="studies-title">하나의 모티프, 두 가지 해석</h2>
-        <p>같은 나뭇가지도 선과 여백에 따라 인상이 달라집니다.</p>
+        <div class="cover-layout">
+          <form class="cover-form" id="cover-form">
+            <div class="cover-field">
+              <label for="book-kind">책 종류</label>
+              <select id="book-kind">
+                <option value="record">동아리 기록집</option>
+                <option value="photo">제주 여행 사진집</option>
+                <option value="essay">졸업 문집</option>
+              </select>
+            </div>
+            <div class="cover-field">
+              <label for="cover-color">표지 색</label>
+              <select id="cover-color">
+                <option value="indigo">잉크 블루</option>
+                <option value="forest">숲 그린</option>
+                <option value="clay">벽돌 브라운</option>
+              </select>
+            </div>
+            <div class="cover-field">
+              <label for="cover-title">책 제목 <span class="field-hint">(선택)</span></label>
+              <input id="cover-title" type="text" maxlength="24" aria-describedby="title-hint">
+              <p class="field-hint" id="title-hint">최대 24자. 비워 두면 책 종류에 어울리는 예시 제목이 표시돼요.</p>
+            </div>
+            <button class="button" type="submit" id="cover-consult" disabled>이 표지로 상담</button>
+            <p class="cover-status" id="cover-status" role="status" hidden></p>
+            <noscript><p class="field-hint">JavaScript를 켜면 표지를 꾸미고 상담으로 이어갈 수 있습니다.</p></noscript>
+          </form>
+
+          <figure class="cover-preview">
+            <div class="preview-stage">
+              <div class="book-preview" id="book-preview" data-kind="record" data-color="indigo">
+                <span class="book-preview-kind" id="preview-kind">동아리 기록집</span>
+                <span class="book-preview-art" aria-hidden="true"></span>
+                <strong class="book-preview-title" id="preview-title">우리의 첫 전시</strong>
+              </div>
+            </div>
+            <figcaption>표지 미리보기</figcaption>
+          </figure>
+        </div>
       </div>
-      <figure class="study">
-        <img src="images/line-comparison.webp" width="1536" height="1024" loading="lazy"
-          alt="같은 나뭇가지를 왼쪽은 가는 선으로, 오른쪽은 굵은 선으로 그린 두 스케치">
-        <figcaption class="study-caption">
-          <div>
-            <strong>가는 선</strong>
-            <p>가느다란 윤곽과 잎 사이의 여백으로 가볍고 잔잔한 느낌을 줍니다.</p>
-          </div>
-          <div>
-            <strong>굵은 선</strong>
-            <p>윤곽과 잎의 형태가 또렷하게 드러나 한눈에 읽힙니다.</p>
-          </div>
-        </figcaption>
-      </figure>
     </section>
 
     <section class="consultation section-space" id="consultation" aria-labelledby="consultation-title">
-      <div class="shell consultation-inner">
+      <div class="shell consultation-layout">
         <div>
-          <h2 id="consultation-title">상담 전에 생각해 볼 것</h2>
-          <p>아직 자세한 구상이 없어도 마음에 드는 소재 하나면 충분합니다.</p>
+          <h2 id="consultation-title">제작 상담 전에</h2>
+          <p>아직 다 정하지 않아도 괜찮아요. 만들고 싶은 책을 간단히 적는 것부터 시작해 보세요.</p>
+          <a class="button button--outline" href="contact.html">제작 상담 작성하기</a>
         </div>
         <ul class="consultation-list">
-          <li>도안에 담고 싶은 소재나 이야기</li>
-          <li>원하는 분위기와 선의 느낌</li>
-          <li>생각 중인 위치와 대략적인 크기</li>
+          <li>책을 만드는 목적과 담고 싶은 내용</li>
+          <li>모아 둔 글이나 사진의 분량</li>
+          <li>필요한 부수와 준비해야 하는 시기</li>
         </ul>
       </div>
     </section>
@@ -99,8 +143,14 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <a class="brand" href="index.html">여백선 스튜디오</a>
-      <p>가상의 커스텀 타투 스튜디오</p>
+      <a class="wordmark" href="index.html">책틀 제본소</a>
+      <p>가상의 소량 제본 작업실</p>
+      <nav aria-label="하단 메뉴">
+        <ul class="footer-nav">
+          <li><a href="index.html">홈</a></li>
+          <li><a href="contact.html">제작 상담</a></li>
+        </ul>
+      </nav>
     </div>
   </footer>
 </body>
