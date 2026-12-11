@@ -1,0 +1,212 @@
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 7vw, 6rem);
+  max-width: 68rem;
+  padding-block: clamp(3.25rem, 9vw, 7rem);
+}
+
+.contact-intro h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.08;
+}
+
+.contact-intro p {
+  max-width: 23rem;
+  margin-block: 1.25rem;
+  color: var(--muted);
+}
+
+.contact-intro a {
+  color: var(--accent);
+  text-underline-offset: 0.27em;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1.35rem;
+  padding: clamp(1.125rem, 3.5vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  background: var(--surface);
+}
+
+.contact-form p {
+  margin: 0;
+}
+
+.form-note,
+.field-note {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.cover-note {
+  padding: 0.75rem 0.9rem;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--field);
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.form-field label {
+  font-weight: 700;
+}
+
+.field-note {
+  font-weight: 400;
+}
+
+.form-field input,
+.form-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.form-field [aria-invalid="true"] {
+  border-color: var(--accent);
+}
+
+.field-error {
+  color: var(--accent);
+  font-size: 0.875rem;
+}
+
+.date-field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.date-field input[readonly] {
+  cursor: pointer;
+}
+
+.date-clear {
+  flex-shrink: 0;
+  min-height: 2.75rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.contact-submit {
+  justify-self: start;
+}
+
+.contact-submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.contact-dialog {
+  width: min(calc(100% - 2rem), 30rem);
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.contact-dialog::backdrop {
+  background: rgb(22 23 20 / 72%);
+}
+
+.contact-dialog h2 {
+  margin: 0;
+  font-size: clamp(1.45rem, 4vw, 2rem);
+}
+
+.contact-dialog p {
+  margin-block: 0.75rem 1.25rem;
+  color: var(--muted);
+}
+
+.flatpickr-calendar {
+  --calendar-width: min(307.875px, calc(100vw - 1.5rem));
+  width: var(--calendar-width);
+  background: var(--field);
+  box-shadow: 0 0 0 1px var(--line), 0 0.5rem 1.25rem rgb(0 0 0 / 14%);
+}
+
+.flatpickr-days,
+.dayContainer {
+  width: var(--calendar-width);
+  min-width: 0;
+  max-width: none;
+}
+
+.flatpickr-calendar.arrowTop::before,
+.flatpickr-calendar.arrowTop::after {
+  border-bottom-color: var(--field);
+}
+
+.flatpickr-calendar.arrowBottom::before,
+.flatpickr-calendar.arrowBottom::after {
+  border-top-color: var(--field);
+}
+
+.flatpickr-current-month,
+.flatpickr-months .flatpickr-month,
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month,
+.flatpickr-day {
+  color: var(--ink);
+  fill: var(--ink);
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months option {
+  background: var(--field);
+  color: var(--ink);
+}
+
+span.flatpickr-weekday,
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+  color: var(--muted);
+}
+
+.flatpickr-day:hover,
+.flatpickr-day:focus {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover,
+.flatpickr-day.selected:focus {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+@media (max-width: 48rem) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
