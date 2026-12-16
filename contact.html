@@ -1,108 +1,175 @@
 <!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="책틀 제본소에서 만들고 싶은 책의 용도와 표지 아이디어를 정리해 보세요.">
-  <title>제작 상담 | 책틀 제본소</title>
-  <link rel="stylesheet" href="vendor/flatpickr/flatpickr.min.css">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="contact.css">
-  <script src="vendor/flatpickr/flatpickr.min.js" defer></script>
-  <script src="vendor/flatpickr/ko.js" defer></script>
-  <script src="site.js" defer></script>
-  <script src="contact.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="wordmark" href="index.html">
-        <span class="wordmark-icon" aria-hidden="true"></span>
-        책틀 제본소
-      </a>
-      <div class="header-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" hidden>다크모드</button>
-        <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" hidden>
-          <span class="hamburger" aria-hidden="true"></span>
-          <span class="visually-hidden">메뉴</span>
-        </button>
-      </div>
-      <nav class="primary-nav" id="primary-nav" aria-label="주 메뉴">
-        <ul>
-          <li><a href="index.html#book-types">만들 수 있는 책</a></li>
-          <li><a href="index.html#cover">표지 만들기</a></li>
-          <li><a href="contact.html" aria-current="page">제작 상담</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main class="contact-layout shell" id="main-content">
-    <div class="contact-intro">
-      <h1>제작 상담</h1>
-      <p>어떤 책을 만들고 싶으세요? 사진집, 동아리 기록집, 문집처럼 책의 쓰임부터 알려 주세요. 예상 페이지 수나 원하는 부수가 있다면 함께 적어도 좋아요.</p>
-      <a href="index.html#cover">표지 미리보기로 가기</a>
-    </div>
-
-    <form class="contact-form" id="contact-form">
-      <p class="form-note">상담 양식 체험입니다. 작성한 내용은 이 화면에서 확인할 수 있어요.</p>
-      <p class="cover-note" id="contact-cover-note" hidden>만든 표지의 정보를 제작 아이디어에 담았어요. 내용을 자유롭게 수정하고 덧붙일 수 있습니다.</p>
-
-      <div class="form-field">
-        <label for="contact-name">이름 <span class="field-note">(필수)</span></label>
-        <input id="contact-name" type="text" autocomplete="name" required
-          aria-describedby="contact-name-error" data-required-message="이름을 입력해 주세요.">
-        <p class="field-error" id="contact-name-error" hidden></p>
-      </div>
-
-      <div class="form-field">
-        <label for="contact-email">이메일 <span class="field-note">(필수)</span></label>
-        <input id="contact-email" type="email" autocomplete="email" required
-          aria-describedby="contact-email-error" data-required-message="이메일을 입력해 주세요.">
-        <p class="field-error" id="contact-email-error" hidden></p>
-      </div>
-
-      <div class="form-field">
-        <label for="contact-idea">제작 아이디어 <span class="field-note">(필수)</span></label>
-        <textarea id="contact-idea" rows="5" required aria-describedby="contact-idea-hint contact-idea-error"
-          data-required-message="제작 아이디어를 입력해 주세요."></textarea>
-        <p class="field-note" id="contact-idea-hint">책의 용도, 제목, 예상 페이지 수 중 정해 둔 내용을 적어 주세요.</p>
-        <p class="field-error" id="contact-idea-error" hidden></p>
-      </div>
-
-      <div class="form-field">
-        <label for="contact-date">희망 상담일 <span class="field-note">(선택)</span></label>
-        <div class="date-field">
-          <input id="contact-date" type="date">
-          <button class="date-clear" id="clear-contact-date" type="button" hidden>날짜 지우기</button>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="assets/stickers/star.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="SOLE LAB에서 직접 디자인한 스니커즈의 배색과 예상 견적을 확인하고 제작 상담 내용을 작성해 보세요."
+    />
+    <title>제작 상담 | SOLE LAB</title>
+    <link rel="stylesheet" href="vendor/flatpickr/flatpickr.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/contact.css" />
+    <script src="vendor/flatpickr/flatpickr.min.js" defer></script>
+    <script src="vendor/flatpickr/ko.js" defer></script>
+    <script src="js/site.js" defer></script>
+    <script src="js/contact.js" defer></script>
+  </head>
+  <body class="dark-mode">
+    <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="index.html" aria-label="SOLE LAB 홈"
+          >SOLE<span>LAB</span><sup aria-hidden="true">✦</sup></a
+        >
+        <nav id="primary-nav" aria-label="주 메뉴">
+          <a href="index.html#studio">커스텀 스튜디오</a>
+          <a href="index.html#collection">컬렉션</a>
+          <a href="index.html#faq">자주 묻는 질문</a>
+        </nav>
+        <div class="actions">
+          <button id="theme-toggle" aria-label="다크모드" aria-pressed="true" hidden>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+            </svg>
+          </button>
+          <a class="contact" aria-current="page" href="contact.html"
+            >제작 상담 <span aria-hidden="true">↗</span></a
+          >
+          <button
+            id="nav-toggle"
+            aria-label="메뉴"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            hidden
+          >
+            ☰
+          </button>
         </div>
       </div>
+    </header>
 
-      <button class="button contact-submit" type="submit" disabled>상담 내용 확인</button>
-      <noscript><p class="form-note">브라우저에서 JavaScript를 켜면 상담 내용을 확인할 수 있습니다.</p></noscript>
-    </form>
-  </main>
+    <main class="contact-layout wrap" id="main-content">
+      <div class="contact-intro">
+        <h1 lang="en">Contact<span>.</span></h1>
+        <div id="contact-guide">
+          <p>
+            어떤 한 켤레를 만들고 싶나요? 좋아하는 색부터 스티커를 붙이고 싶은 위치까지 편하게 적어 주세요.
+          </p>
+          <img class="contact-wolf" src="assets/brand/loop-wolf.png" alt="" />
+        </div>
+        <section class="design-preview" id="design-preview" aria-labelledby="design-name" hidden>
+          <h2 id="design-name"></h2>
+          <img id="design-image" src="assets/presets/night-ride.png" alt="스튜디오에서 만든 스니커즈 미리보기" hidden />
+          <p id="design-summary"></p>
+          <p class="design-price">예상 견적 <strong id="design-price"></strong></p>
+        </section>
+        <a class="studio-link" href="index.html#studio"
+          >스튜디오로 가기 <span aria-hidden="true">↗</span></a
+        >
+      </div>
 
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <a class="wordmark" href="index.html">책틀 제본소</a>
-      <p>가상의 소량 제본 작업실</p>
-      <nav aria-label="하단 메뉴">
-        <ul class="footer-nav">
-          <li><a href="index.html">홈</a></li>
-          <li><a href="contact.html">제작 상담</a></li>
-        </ul>
-      </nav>
-    </div>
-  </footer>
+      <form class="contact-form" id="contact-form">
+        <div>
+          <h2>제작 상담</h2>
+          <p class="form-note">상담 양식 체험입니다. 작성한 내용은 전송되지 않아요.</p>
+        </div>
+        <div class="form-field">
+          <label for="contact-name">이름 <span>(필수)</span></label>
+          <input
+            id="contact-name"
+            type="text"
+            autocomplete="name"
+            required
+            aria-describedby="contact-name-error"
+            data-required-message="이름을 입력해 주세요."
+          />
+          <p class="field-error" id="contact-name-error" hidden></p>
+        </div>
+        <div class="form-field">
+          <label for="contact-email">이메일 <span>(필수)</span></label>
+          <input
+            id="contact-email"
+            type="email"
+            autocomplete="email"
+            placeholder="name@example.com"
+            required
+            aria-describedby="contact-email-error"
+            data-required-message="이메일을 입력해 주세요."
+          />
+          <p class="field-error" id="contact-email-error" hidden></p>
+        </div>
+        <div class="form-field">
+          <label for="contact-idea">요청 사항 <span>(필수)</span></label>
+          <textarea
+            id="contact-idea"
+            rows="5"
+            required
+            placeholder="예를 들어 오른쪽 뒤축에만 별 스티커를 붙이고 싶어요."
+            aria-describedby="contact-idea-hint contact-idea-error"
+            data-required-message="요청 사항을 입력해 주세요."
+          ></textarea>
+          <p class="form-note" id="contact-idea-hint" hidden>
+            스튜디오에서 가져온 내용을 자유롭게 수정할 수 있어요.
+          </p>
+          <p class="field-error" id="contact-idea-error" hidden></p>
+        </div>
+        <div class="form-field">
+          <label for="contact-size">신발 사이즈 <span>(선택)</span></label>
+          <select id="contact-size">
+            <option value="">미정</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="contact-date">희망 상담일 <span>(선택)</span></label>
+          <div class="date-field">
+            <input id="contact-date" type="date" />
+            <button class="date-clear" id="clear-contact-date" type="button" hidden>날짜 지우기</button>
+          </div>
+        </div>
+        <button class="cta contact-submit" type="submit" disabled>
+          상담 내용 확인 <span aria-hidden="true">↗</span>
+        </button>
+        <noscript>JavaScript를 켜면 상담 내용을 확인할 수 있습니다.</noscript>
+      </form>
+    </main>
 
-  <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-message">
-    <h2 id="dialog-title">상담 양식 작성이 완료되었습니다</h2>
-    <p id="dialog-message">작성한 내용은 전송되지 않습니다. 닫기를 누르면 양식에서 다시 확인할 수 있어요.</p>
-    <form method="dialog">
-      <button class="button" type="submit" autofocus>닫기</button>
-    </form>
-  </dialog>
-</body>
+    <footer class="wrap site-footer">
+      <a class="logo" href="index.html">SOLE<span>LAB</span></a>
+      <div>
+        <p>가상의 커스텀 스튜디오 · Nike와 제휴 관계가 없는 학습용 사이트입니다.</p>
+        <p>
+          3D 모델
+          <a href="https://sketchfab.com/3d-models/air-force1-9497c5d927b04f2281e86a0777784177"
+            >Air Force1 · kiria_d</a
+          >
+          · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 재질 분리 및 배색 변경
+        </p>
+      </div>
+      <a href="contact.html">제작 상담 ↗</a>
+    </footer>
+
+    <dialog
+      class="contact-dialog"
+      id="contact-dialog"
+      aria-labelledby="dialog-title"
+      aria-describedby="dialog-message"
+    >
+      <h2 id="dialog-title">상담 양식을 완성했어요!</h2>
+      <p id="dialog-message">입력한 내용은 전송되지 않아요. 창을 닫으면 양식에서 다시 확인할 수 있어요.</p>
+      <form method="dialog">
+        <button class="cta" type="submit" autofocus>닫기</button>
+      </form>
+    </dialog>
+  </body>
 </html>
