@@ -1,0 +1,125 @@
+#drop-card {
+  width: min(54rem, 94vw);
+  max-width: 94vw;
+  max-height: 92dvh;
+  margin: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+}
+
+#drop-card::backdrop {
+  background: rgb(9 5 16 / 82%);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .9rem;
+}
+
+#card-heading {
+  font: 800 clamp(1.2rem, 3vw, 1.7rem)/1.35 "Malgun Gothic", sans-serif;
+  letter-spacing: -.04em;
+  margin: 0;
+}
+
+#card-close {
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  font: 1.8rem/1 Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.card-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+#card-canvas {
+  width: 100%;
+  height: auto;
+  border-radius: .9rem;
+  justify-self: center;
+}
+
+.card-fields {
+  display: grid;
+  min-width: 0;
+}
+
+.card-fields p {
+  font-size: .93rem;
+  margin: 0;
+}
+
+.card-fields label {
+  margin: 1rem 0 .35rem;
+}
+
+.card-fields input {
+  min-width: 0;
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: inherit;
+  border-radius: .6rem;
+  font: inherit;
+  padding: .65rem .8rem;
+}
+
+#card-message {
+  color: var(--detail);
+  margin-block: .75rem;
+}
+
+#card-save {
+  width: 100%;
+  padding-inline: .75rem;
+  font-size: 1rem;
+}
+
+#card-save:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+#card-consult {
+  padding: .85rem 0;
+  margin-top: .4rem;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: .25rem;
+}
+
+#drop-card :focus-visible {
+  outline: 3px solid var(--detail);
+  outline-offset: 3px;
+}
+
+@media (max-width: 43rem) {
+  .card-layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  #card-canvas {
+    max-width: min(21rem, 35dvh);
+  }
+
+  .card-fields label {
+    margin-top: .55rem;
+  }
+}

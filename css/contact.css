@@ -1,0 +1,267 @@
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 7vw, 6rem);
+  max-width: 68rem;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.contact-intro,
+.contact-form,
+.form-field {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-intro h1 {
+  margin: 0 0 1rem;
+  font: clamp(4rem, 8.5vw, 7.5rem)/1 Bangers, sans-serif;
+}
+
+.contact-intro h1 span,
+.studio-link,
+.date-clear,
+.design-price strong {
+  color: var(--detail);
+}
+
+.contact-intro p,
+.contact-form p,
+.contact-form label {
+  margin: 0;
+}
+
+.contact-wolf {
+  display: block;
+  width: min(100%, 23rem);
+  margin-top: 1.5rem;
+}
+
+.studio-link {
+  display: inline-block;
+  margin-top: 1rem;
+  padding-block: 0.5rem;
+}
+
+.studio-link:hover,
+.date-clear {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.design-preview,
+.contact-form,
+.contact-dialog {
+  margin-block: 0;
+  padding: clamp(1.15rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1.4rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.design-preview h2,
+.contact-form h2,
+.contact-dialog h2 {
+  margin: 0 0 0.5rem;
+  font: 800 clamp(1.35rem, 2.5vw, 1.75rem)/1.3 'Malgun Gothic', sans-serif;
+  letter-spacing: -0.04em;
+}
+
+#design-image {
+  width: 100%;
+  max-height: 21rem;
+  margin-top: 0.75rem;
+  border-radius: 0.8rem;
+  object-fit: contain;
+  background: radial-gradient(ellipse at 50% 35%, #4d3b59, #221930);
+}
+
+#design-summary {
+  margin-block: 1rem;
+  font-size: 0.9375rem;
+  white-space: pre-line;
+}
+
+.design-price {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.design-price strong {
+  font-size: 1.25rem;
+}
+
+.contact-form,
+.form-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+}
+
+.form-field {
+  gap: 0.4rem;
+}
+
+.form-field label {
+  font-weight: 700;
+}
+
+.form-note,
+.form-field label span,
+.field-error,
+.date-clear {
+  font-size: 0.875rem;
+}
+
+.form-note,
+.form-field label span {
+  font-weight: 400;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.form-field ::placeholder {
+  color: var(--text);
+  opacity: 0.68;
+  font-weight: 400;
+}
+
+.contact-form {
+  --error: #b41432;
+}
+
+body.dark-mode .contact-form {
+  --error: #ff91a4;
+}
+
+.form-field [aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.field-error {
+  color: var(--error);
+}
+
+.date-field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.date-field input[readonly] {
+  cursor: pointer;
+}
+
+.date-clear {
+  flex-shrink: 0;
+  min-height: 2.75rem;
+}
+
+.contact-submit {
+  width: 100%;
+}
+
+.contact-dialog {
+  width: min(calc(100% - 2rem), 28rem);
+  margin: auto;
+}
+
+.contact-dialog::backdrop {
+  background: rgb(14 6 19 / 78%);
+}
+
+.contact-dialog form {
+  margin: 1.5rem 0 0;
+}
+
+.flatpickr-calendar {
+  --calendar-width: min(307.875px, calc(100vw - 1.5rem));
+  width: var(--calendar-width);
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--line), 0 0.5rem 1.25rem rgb(0 0 0 / 30%);
+}
+
+.flatpickr-days,
+.dayContainer {
+  width: var(--calendar-width);
+  min-width: 0;
+  max-width: none;
+}
+
+.flatpickr-calendar.arrowTop::before,
+.flatpickr-calendar.arrowTop::after {
+  border-bottom-color: var(--bg);
+}
+
+.flatpickr-calendar.arrowBottom::before,
+.flatpickr-calendar.arrowBottom::after {
+  border-top-color: var(--bg);
+}
+
+.flatpickr-current-month,
+.flatpickr-months .flatpickr-month,
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month,
+.flatpickr-day,
+span.flatpickr-weekday {
+  color: var(--text);
+  fill: var(--text);
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months option {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+  color: var(--detail);
+}
+
+.flatpickr-day:hover,
+.flatpickr-day:focus {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover,
+.flatpickr-day.selected:focus {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #110b15;
+}
+
+@media (max-width: 48rem) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-wolf {
+    display: none;
+  }
+}
